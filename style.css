@@ -1,0 +1,409 @@
+:root {
+    --bg-color: #F9F7F2;
+    --accent-color: #5C2120;
+    --gold: #C5A36A;
+    --text-dark: #2D2D2D;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Sección de Portada (Hero) --- */
+.hero-seccion {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Ocupa todo el alto de la pantalla */
+    /* REEMPLAZA ESTO CON LA RUTA DE TU IMAGEN */
+    background-image: url('imagenes/foto3.jpeg'); 
+    background-size: cover; /* Ajusta la foto sin deformarla */
+    background-position: center; /* Centra la foto */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente */
+    align-items: center; /* Centra el contenido horizontalmente */
+    color: white; /* Texto blanco por defecto */
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* Filtro oscuro para legibilidad (Overlay) */
+.hero-seccion::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Negro con 40% de opacidad */
+    z-index: 1; /* Detrás del texto */
+}
+
+/* Asegurar que el texto esté encima del filtro */
+.hero-content {
+    position: relative;
+    z-index: 2; /* Encima del filtro oscuro */
+}
+
+/* Estilo para "Nuestra Historia" (Fuente Serif) */
+.hero-title {
+    font-family: 'Playfair Display', serif; /* O la fuente serif que uses */
+    font-size: 4rem; /* Tamaño grande */
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+/* Estilo para el subtítulo */
+.hero-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* Botón Explorar */
+.btn-explorar {
+    background-color: #C5A36A; /* Tu color dorado */
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-explorar:hover {
+    background-color: #a88a56;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Estilo de la cuadrícula de títulos */
+.cartas-grid-simple {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* El título como un botón limpio */
+.carta-titulo-solo {
+    background: white;
+    padding: 20px;
+    border: 2px solid #C5A36A; /* Borde dorado */
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #5C2120;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.carta-titulo-solo:hover {
+    background: #5C2120;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* --- Estilo de la Alerta (Modal) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7); /* Oscurece el fondo */
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: #fffaf0; /* Color papel */
+    margin: 15% auto;
+    padding: 30px;
+    width: 85%;
+    max-width: 450px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: aparecer 0.3s ease-out;
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #C5A36A;
+}
+
+/* Contenedor de la lista de canciones */
+.playlist-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Crea las 2 columnas iguales */
+    gap: 30px; /* Espacio entre cada canción */
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Estilo para cada bloque de canción */
+.song-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border-left: 4px solid #C5A36A; /* Detalle dorado lateral */
+}
+
+.song-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #5C2120;
+    margin-bottom: 5px;
+}
+
+.song-item span {
+    font-weight: bold;
+    color: #C5A36A;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.song-item p {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Personalización básica del reproductor de audio */
+audio {
+    width: 100%;
+    height: 35px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5%;
+    background: var(--white);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--gold);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('tu-foto-principal.jpg') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 { font-size: 4rem; margin-bottom: 1rem; }
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--gold);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    margin-top: 20px;
+}
+
+/* Contenedor General */
+.roadmap {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* El Cuadro de cada Mes */
+.roadmap-box {
+    background: #ffffff;
+    border: 2px solid #C5A36A; /* Dorado */
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-bottom: 50px; /* Espacio para la línea conectora */
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.roadmap-box:hover {
+    transform: translateY(-5px); /* Efecto sutil al pasar el mouse */
+}
+
+/* La Línea Conectora entre cuadros */
+.roadmap-box:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 3px;
+    height: 50px; /* Largo de la unión */
+    background: #C5A36A;
+    transform: translateX(-50%);
+}
+
+/* El adorno del corazón en la línea */
+.roadmap-box:not(:last-child)::before {
+    content: '❤';
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #C5A36A;
+    background: #F9F7F2; /* Color de fondo de tu web */
+    padding: 0 5px;
+    z-index: 10;
+    font-size: 14px;
+}
+
+/* Tipografía */
+.roadmap-date {
+    display: block;
+    color: #C5A36A;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.roadmap-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C2120; /* Vino */
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.roadmap-box p {
+    color: #444;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Contenedor de la sección */
+.cartas-seccion {
+    padding: 60px 5%;
+    background-color: #F9F7F2;
+}
+
+/* El Grid: organiza las cartas en filas y columnas */
+.cartas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Tamaño pequeño */
+    gap: 25px;
+    justify-items: center;
+}
+
+/* La Carta Individual (Estilo Postal/Vertical) */
+.carta-item {
+    background: white;
+    width: 220px; /* Ancho fijo para que se vean pequeñas */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.carta-item:hover {
+    transform: scale(1.05); /* Se agranda un poquito al pasar el mouse */
+}
+
+/* Imagen de la carta (Formato Vertical) */
+.carta-img {
+    width: 100%;
+    height: 280px; /* Altura fija para que sea vertical */
+    object-fit: cover; /* Ajusta la foto sin deformarla */
+}
+
+/* Contenido de texto (Parte inferior) */
+.carta-info {
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.carta-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: #5C2120;
+}
+
+.carta-info p {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Adorno de sello o corazón */
+.sello {
+    width: 30px;
+    margin: 10px auto 0;
+    opacity: 0.7;
+}
+
+/* Estilos Generales */
+.section-padding { padding: 80px 5%; }
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; color: var(--accent-color); }
+.bg-light { background-color: #F1EDE4; }
